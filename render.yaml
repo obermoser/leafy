@@ -1,10 +1,12 @@
 databases:
   - name: leafy-db
+    region: frankfurt
     plan: free
 
 services:
   - type: web
     name: leafy
+    region: frankfurt
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
