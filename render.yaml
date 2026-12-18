@@ -1,3 +1,7 @@
+databases:
+  - name: leafy-db
+    plan: free
+
 services:
   - type: web
     name: leafy
@@ -10,3 +14,11 @@ services:
         value: production
       - key: APP_DEBUG
         value: 'false'
+      - key: APP_KEY
+        sync: false # Render asks for the value when the Blueprint is applied
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: leafy
+          property: connectionString
