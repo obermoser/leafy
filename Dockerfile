@@ -2,7 +2,7 @@
 
 # syntax=docker/dockerfile:experimental
 
-ARG PHP_VERSION=8.2
+ARG PHP_VERSION=8.4
 ARG NODE_VERSION=18
 FROM ubuntu:22.04 as base
 LABEL fly_launch_runtime="leaf"
@@ -57,8 +57,8 @@ WORKDIR /var/www/html
 
 RUN composer install --optimize-autoloader --no-dev && \
     chown -R www-data:www-data /var/www/html && \
-    chmod +x /entrypoint && touch .env; \
-    if [ -d .fly ]; then cp .fly/entrypoint.sh /entrypoint; chmod +x /entrypoint; fi;
+    chmod +x /entrypoint && touch .env && \
+    if [ -d .fly ]; then cp .fly/entrypoint.sh /entrypoint && chmod +x /entrypoint; fi
 
 # Node asset builder
 FROM node:${NODE_VERSION} as node_modules_go_brrr
