@@ -91,13 +91,18 @@ _agent: when the user adopts a provider, replace this line with a yaml block map
 
 ## Recent Changes
 
-* _agent: no changes yet. Track them here as `* YYYY-MM-DD — what changed (key files)`, newest first, five maximum._
+* 2026-12-18 — Render deploy: Postgres DB + env vars in Blueprint, migrations run on container start (render.yaml, .fly/scripts/migrate.sh, .gitattributes)
+* 2026-12-18 — Docker image moved to PHP 8.4 and Node 22; composer failures no longer masked (Dockerfile, .fly/php/packages/8.4.txt, docker/Dockerfile)
 
 ---
 
 ## Known Decisions
 
 * This is a Leaf MVC app — all important files are in the `app` directory.
+* Docker images use PHP 8.4 (>= 8.4.1) — composer.lock pins Symfony 8.2 / Illuminate 13, which need it; do not downgrade dependencies to fit an older PHP.
+* Docker build uses Node 22 — Vite 7 and Tailwind 4's native oxide binding need Node >= 20; on older Node npm silently skips the binding.
+* Production runs on Render (Docker, Blueprint in render.yaml) with Postgres via DATABASE_URL; APP_KEY is set in the Render dashboard, never committed.
+* Migrations run at container start via .fly/scripts/migrate.sh — Render's free plan has no pre-deploy command.
 
 ---
 
